@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-surface: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+
+  --border-primary: rgba(0, 0, 0, 0.05);
+  --border-muted: rgba(0, 0, 0, 0.03);
+}
+
+.dark {
+  --bg-primary: #050508;
+  --bg-secondary: #0a0a0f;
+  --bg-surface: rgba(255, 255, 255, 0.03);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-muted: rgba(255, 255, 255, 0.6);
+
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-muted: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  @apply transition-colors duration-300;
+}
+
+body {
+  @apply bg-bg-primary text-text-primary antialiased;
+}
