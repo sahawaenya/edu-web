@@ -3,8 +3,8 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      title: "STAI Sayid Sabiq Indramayu",
-      link: [{ rel: "icon", type: "image/x-icon", href: "/logo_stai.png" }],
+      title: "SMK Sayid Sabiq Indramayu",
+      link: [{ rel: "icon", type: "image/x-icon", href: "/logo.png" }],
     },
   },
   compatibilityDate: "2025-07-15",

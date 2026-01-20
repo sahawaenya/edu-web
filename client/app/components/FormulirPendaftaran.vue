@@ -508,7 +508,7 @@ const processKtpOcr = async (file) => {
             Formulir Pendaftaran
           </h1>
           <p class="text-text-muted text-lg">
-            Silakan lengkapi data diri Anda untuk bergabung dengan STAI Sayid
+            Silakan lengkapi data diri Anda untuk bergabung dengan SMK Sayid
             Sabiq Indramayu.
           </p>
         </div>
@@ -531,8 +531,8 @@ const processKtpOcr = async (file) => {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-4">
                 <label class="block text-sm font-medium text-text-secondary"
-                  >Dari mana anda mendapatkan informasi tentang STAI Sayid
-                  Sabiq? *</label
+                  >Dari mana anda mendapatkan informasi tentang SMK Sayid Sabiq?
+                  *</label
                 >
                 <div class="grid grid-cols-1 gap-3">
                   <label
@@ -607,7 +607,7 @@ const processKtpOcr = async (file) => {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-4">
                 <label class="block text-sm font-medium text-text-secondary"
-                  >Program Studi yang dipilih *</label
+                  >Konsentrasi Keahlian yang dipilih *</label
                 >
                 <select
                   v-model="formData.studyProgram"
@@ -615,22 +615,19 @@ const processKtpOcr = async (file) => {
                   required
                 >
                   <option value="" disabled selected class="bg-[#050508]">
-                    Pilih Program Studi
+                    Pilih Konsentrasi Keahlian
                   </option>
                   <option
-                    value="Pendidikan Agama Islam (PAI)"
+                    value="Teknik Jaringan Komputer dan Telekomunikasi (TJKT)"
                     class="bg-bg-primary"
                   >
-                    Pendidikan Agama Islam (PAI)
-                  </option>
-                  <option value="Perbankan Syariah (PSy)" class="bg-[#050508]">
-                    Perbankan Syariah (PSy)
+                    Teknik Jaringan Komputer dan Telekomunikasi (TJKT)
                   </option>
                   <option
-                    value="Pendidikan Bahasa Arab (PBA)"
-                    class="bg-bg-primary"
+                    value="Teknik Sepeda Motor (TSM)"
+                    class="bg-[#050508]"
                   >
-                    Pendidikan Bahasa Arab (PBA)
+                    Teknik Sepeda Motor (TSM)
                   </option>
                 </select>
               </div>

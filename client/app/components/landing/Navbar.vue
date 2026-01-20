@@ -9,15 +9,15 @@
           class="w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center overflow-hidden shrink-0 shadow-lg group-hover:shadow-[0_0_20px_rgba(0,103,56,0.3)] transition-all"
         >
           <img
-            src="/logo_stai.png"
-            alt="Logo STAI"
+            src="/logo.png"
+            alt="Logo SMK"
             class="w-7 h-7 md:w-8 md:h-8 object-contain"
           />
         </div>
         <div class="flex flex-col justify-center">
           <span
-            class="text-[9px] md:text-[11px] text-text-muted font-medium tracking-[0.15em] leading-tight uppercase group-hover:text-text-secondary transition-colors"
-            >Sekolah Tinggi Agama Islam</span
+            class="text-[9px] md:text-[11px] text-text-secondary font-medium tracking-[0.15em] leading-tight uppercase group-hover:text-text-primary transition-colors"
+            >Sekolah Menengah Kejuruan</span
           >
           <span
             class="text-sm md:text-lg text-text-primary font-bold tracking-tight leading-tight uppercase group-hover:text-brand-accent transition-colors"
@@ -36,7 +36,7 @@
           Program Studi
         </a>
 
-        <NuxtLink
+        <!-- <NuxtLink
           to="/pendaftaran"
           class="px-5 md:px-6 py-2 md:py-2.5 rounded-full bg-black text-white text-[12px] md:text-sm font-bold border border-brand-primary/40 hover:border-brand-accent/60 transition-all shadow-[0_0_20px_rgba(0,103,56,0.1)] relative overflow-hidden group shrink-0"
         >
@@ -44,7 +44,7 @@
           <div
             class="absolute inset-0 bg-gradient-to-r from-brand-primary/20 to-brand-accent/20 opacity-0 group-hover:opacity-100 transition-opacity"
           ></div>
-        </NuxtLink>
+        </NuxtLink> -->
         <!-- Theme Toggle -->
         <button
           @click="toggleColorMode"
@@ -99,6 +99,17 @@
 
 <script setup>
 const colorMode = useColorMode();
+
+onMounted(() => {
+  // Only set initial preference if not already manually set by user
+  // Or if we want to force it based on time on every fresh load
+  const hour = new Date().getHours();
+  const isDayTime = hour >= 6 && hour < 18;
+
+  if (!localStorage.getItem("nuxt-color-mode")) {
+    colorMode.preference = isDayTime ? "light" : "dark";
+  }
+});
 
 const toggleColorMode = () => {
   colorMode.preference = colorMode.value === "light" ? "dark" : "light";

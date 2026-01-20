@@ -6,11 +6,13 @@ definePageMeta({
 
 <template>
   <div
-    class="min-h-screen bg-bg-primary text-text-primary selection:bg-brand-primary/30"
+    class="min-h-screen bg-bg-primary text-text-primary selection:bg-brand-primary/30 relative"
   >
+    <LandingGlobalBackground />
     <LandingNavbar />
     <LandingHero />
-    <LandingPartners />
+    <LandingVision />
+    <!-- <LandingPartners /> -->
     <LandingPrograms />
     <LandingFooter />
   </div>

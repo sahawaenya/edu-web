@@ -1,34 +1,155 @@
 <template>
   <div
-    class="relative min-h-[90vh] bg-bg-primary transition-colors duration-300 overflow-hidden flex flex-col justify-center px-6 pt-56 lg:pt-20"
+    class="relative min-h-[90vh] transition-colors duration-300 overflow-hidden flex flex-col justify-center px-6 pt-56 lg:pt-20"
   >
+    <!-- Futuristic Layered Background -->
+    <div
+      class="absolute inset-0 grid-bg opacity-[0.15] pointer-events-none"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-primary/10 to-transparent pointer-events-none"
+    ></div>
+    <div class="scan-line opacity-20"></div>
+
+    <!-- Mechanical Gear Background -->
+    <div
+      class="absolute -top-20 -left-20 opacity-[0.03] pointer-events-none animate-mechanical-spin"
+    >
+      <svg
+        width="400"
+        height="400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="0.5"
+      >
+        <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"
+        />
+      </svg>
+    </div>
+
+    <!-- HUD Decorative Brackets -->
+    <div
+      class="absolute top-10 left-10 w-32 h-32 border-l-2 border-t-2 border-brand-accent/20 pointer-events-none"
+    ></div>
+    <div
+      class="absolute bottom-10 right-10 w-32 h-32 border-r-2 border-b-2 border-brand-accent/20 pointer-events-none"
+    ></div>
+
+    <!-- Automotive HUD Dashboard -->
+    <div
+      class="absolute bottom-20 left-10 hidden lg:flex flex-col gap-4 opacity-40 pointer-events-none"
+    >
+      <div class="flex items-center gap-3">
+        <div class="w-16 h-16 relative animate-gauge">
+          <svg viewBox="0 0 36 36" class="w-full h-full transform -rotate-90">
+            <path
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              fill="none"
+              stroke="rgba(0,103,56,0.2)"
+              stroke-width="2"
+              stroke-dasharray="75, 100"
+            />
+            <path
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              fill="none"
+              stroke="#006738"
+              stroke-width="2"
+              stroke-dasharray="60, 100"
+            />
+          </svg>
+          <div
+            class="absolute inset-0 flex items-center justify-center text-[8px] font-mono text-brand-primary"
+          >
+            RPM
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div
+            class="text-[8px] font-mono text-brand-primary uppercase tracking-[0.2em]"
+          >
+            ENG_STATUS: ACTIVE
+          </div>
+          <div
+            class="text-[8px] font-mono text-brand-accent uppercase tracking-[0.2em]"
+          >
+            FUEL_MIX: OPTIMIZED
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Micro-Data Labels -->
+    <div class="absolute top-12 left-24 hidden lg:block pointer-events-none">
+      <div
+        class="text-[8px] font-mono text-brand-primary/40 uppercase tracking-[0.5em] mb-1"
+      >
+        LAT: 06.7231° S
+      </div>
+      <div
+        class="text-[8px] font-mono text-brand-primary/40 uppercase tracking-[0.5em] mb-1"
+      >
+        LONG: 108.3214° E
+      </div>
+      <div
+        class="text-[8px] font-mono text-brand-accent/40 uppercase tracking-[0.5em]"
+      >
+        UNIT_ID: TSM-X109
+      </div>
+    </div>
+
     <!-- Background Glows -->
-    <div
-      class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-brand-primary/20 blur-[150px] rounded-full"
-    ></div>
-    <div
-      class="absolute top-[20%] right-[-10%] w-[70%] h-[70%] bg-brand-accent/10 blur-[180px] rounded-full"
-    ></div>
-    <div
-      class="absolute bottom-[-10%] left-[20%] w-[50%] h-[50%] bg-green-500/15 blur-[150px] rounded-full"
-    ></div>
     <div
       class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10"
     >
       <!-- Left Content -->
-      <div class="flex flex-col gap-8 max-w-xl">
-        <h1
-          class="text-4xl md:text-6xl lg:text-[80px] font-bold leading-[1] text-text-primary tracking-tight"
-        >
-          Wujudkan <br class="hidden md:block" />
-          Masa Depan <br class="hidden md:block" />
-          Cemerlang <br class="hidden md:block" />
-          Di Kampus – <br />
-          <span class="text-text-muted"
-            >STAI Sayid Sabiq <br class="hidden md:block" />
-            Indramayu!</span
+      <!-- Left Content: High-Tech Glass Case -->
+      <div
+        class="flex flex-col gap-10 max-w-xl relative group reveal reveal-left"
+      >
+        <div
+          class="absolute -inset-10 bg-brand-primary/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"
+        ></div>
+
+        <div class="flex flex-col gap-8 relative">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/5 border border-brand-primary/20 w-fit backdrop-blur-md"
           >
-        </h1>
+            <div
+              class="w-2 h-2 rounded-full bg-brand-primary animate-pulse shadow-[0_0_10px_#006738]"
+            ></div>
+            <span
+              class="text-[10px] font-bold text-brand-primary uppercase tracking-[0.3em]"
+              >Core System Integrated</span
+            >
+          </div>
+
+          <h1
+            class="text-4xl md:text-6xl lg:text-[85px] font-bold leading-[0.95] text-text-primary tracking-tighter"
+          >
+            Wujudkan <br class="hidden md:block" />
+            <!-- <span
+              class="text-text-muted/40 font-light pr-4 font-mono text-3xl align-middle"
+              >[01]</span
+            > -->
+            Masa Depan <br class="hidden md:block" />
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-accent to-brand-primary bg-[length:200%_auto] animate-gradient-x"
+              >Cemerlang</span
+            >
+            <br />
+            Di
+            <span class="text-brand-primary italic">
+              <!-- Kampus</span> – <br />
+            <span class="text-text-secondary" >
+            -->
+              SMK Sayid Sabiq <br class="hidden md:block" />
+              Indramayu!</span
+            >
+          </h1>
+        </div>
 
         <div class="flex items-center gap-6">
           <!-- <button class="bg-black text-white px-8 py-4 rounded-full border border-white/20 flex items-center gap-3 hover:bg-[#006738] hover:text-white hover:border-[#006738] transition-all group font-semibold uppercase tracking-wider text-sm shadow-[0_0_20px_rgba(0,103,56,0.1)]">
@@ -60,50 +181,59 @@ Daftar Sekarang            <svg xmlns="http://www.w3.org/2000/svg" width="20" he
 
       <!-- Right Content: Orbital System -->
       <div
-        class="relative h-[700px] flex items-center justify-center scale-110"
+        class="relative h-[700px] flex items-center justify-center scale-110 reveal reveal-right"
       >
         <!-- Rings -->
         <div
           class="ring-system relative w-full h-full flex items-center justify-center"
         >
           <div
-            class="absolute w-[280px] h-[280px] border border-border rounded-full"
+            class="absolute w-[280px] h-[280px] border border-brand-primary/20 rounded-full"
           ></div>
           <div
-            class="absolute w-[440px] h-[440px] border border-border rounded-full"
+            class="absolute w-[440px] h-[440px] border border-brand-accent/10 rounded-full"
           ></div>
           <div
-            class="absolute w-[600px] h-[600px] border border-border/50 rounded-full"
+            class="absolute w-[600px] h-[600px] border border-white/5 rounded-full"
           ></div>
-          <div
-            class="absolute w-[760px] h-[760px] border border-border/50 rounded-full"
-          ></div>
+
+          <!-- Photon Particles along Rings -->
+          <div class="absolute w-[440px] h-[440px] animate-spin-slow">
+            <div
+              class="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-[0_0_15px_#FBB03B]"
+            ></div>
+          </div>
+          <div class="absolute w-[280px] h-[280px] animate-spin-reverse-slow">
+            <div
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-brand-primary rounded-full shadow-[0_0_15px_#006738]"
+            ></div>
+          </div>
 
           <!-- Central Node -->
           <div class="z-20 text-center animate-float">
             <div
               class="text-6xl font-bold text-text-primary mb-1 tracking-tight"
             >
-              2k+
+              500+
             </div>
             <div
-              class="text-text-muted text-xs uppercase tracking-[0.2em] font-medium"
+              class="text-text-secondary text-xs uppercase tracking-[0.2em] font-medium"
             >
-              Mahasiswa
+              Siswa
             </div>
           </div>
 
           <!-- Orbital Items -->
-          <!-- Inner Orbit: PAI -->
+          <!-- Inner Orbit: TJKT -->
           <div class="orbit-item inner-orbit" style="--d: -2s; --r: 140px">
             <a
               href="#programs"
               class="block w-full h-full"
-              @click="setActiveProgram('pai')"
+              @click="setActiveProgram('tjkt')"
             >
               <div
-                class="w-10 h-10 bg-bg-secondary border border-border rounded-xl flex items-center justify-center shadow-lg shadow-green-500/20 group"
-                title="Pendidikan Agama Islam (S1)"
+                class="w-10 h-10 bg-bg-secondary border border-border rounded-xl flex items-center justify-center shadow-lg shadow-[#006738]/20 group"
+                title="Teknik Jaringan Komputer dan Telekomunikasi"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -111,19 +241,20 @@ Daftar Sekarang            <svg xmlns="http://www.w3.org/2000/svg" width="20" he
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#10B981"
+                  stroke="#006738"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path
-                    d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0-5H20"
-                  />
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
                 </svg>
                 <div
                   class="absolute -bottom-8 bg-black/80 text-[10px] text-white px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10"
                 >
-                  PAI S1
+                  TJKT
                 </div>
               </div>
             </a>
@@ -135,16 +266,16 @@ Daftar Sekarang            <svg xmlns="http://www.w3.org/2000/svg" width="20" he
             />
           </div>
 
-          <!-- Middle Orbit: Perbankan Syariah -->
+          <!-- Middle Orbit: TSM -->
           <div class="orbit-item mid-orbit" style="--d: -5s; --r: 220px">
             <a
               href="#programs"
               class="block w-full h-full"
-              @click="setActiveProgram('banking')"
+              @click="setActiveProgram('tsm')"
             >
               <div
-                class="w-12 h-12 bg-bg-secondary border border-border rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 group"
-                title="Perbankan Syariah (S1)"
+                class="w-12 h-12 bg-bg-secondary border border-border rounded-xl flex items-center justify-center shadow-lg shadow-[#FBB03B]/20 group"
+                title="Teknik Sepeda Motor"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -152,24 +283,19 @@ Daftar Sekarang            <svg xmlns="http://www.w3.org/2000/svg" width="20" he
                   height="20"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#2563EB"
+                  stroke="#FBB03B"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M3 21h18" />
-                  <path d="M3 10h18" />
-                  <path d="M5 6l7-3 7 3" />
-                  <path d="M4 10v11" />
-                  <path d="M20 10v11" />
-                  <path d="M8 14v3" />
-                  <path d="M12 14v3" />
-                  <path d="M16 14v3" />
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  />
                 </svg>
                 <div
                   class="absolute -bottom-8 bg-black/80 text-[10px] text-white px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10"
                 >
-                  Perbankan Syariah S1
+                  TSM
                 </div>
               </div>
             </a>
@@ -180,33 +306,6 @@ Daftar Sekarang            <svg xmlns="http://www.w3.org/2000/svg" width="20" he
               class="w-10 h-10 rounded-full border border-white/20 shadow-lg shadow-white/5"
             />
           </div>
-
-          <!-- Outer Orbit: PBA -->
-          <div class="orbit-item outer-orbit" style="--d: -10s; --r: 300px">
-            <a
-              href="#programs"
-              class="block w-full h-full"
-              @click="setActiveProgram('arabic')"
-            >
-              <div
-                class="w-14 h-14 bg-bg-secondary border border-border rounded-2xl flex items-center justify-center shadow-2xl shadow-red-500/20 group"
-                title="Pendidikan Bahasa Arab (S1)"
-              >
-                <span class="text-[#EF4444] font-bold text-xl">ع</span>
-                <div
-                  class="absolute -bottom-10 bg-black/80 text-[10px] text-white px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10"
-                >
-                  Pendidikan Bahasa Arab S1
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="orbit-item outer-orbit" style="--d: -30s; --r: 300px">
-            <img
-              src="https://i.pravatar.cc/100?u=grad3"
-              class="w-12 h-12 rounded-full border border-white/20 shadow-2xl shadow-white/10"
-            />
-          </div>
         </div>
       </div>
     </div>
@@ -215,8 +314,10 @@ Daftar Sekarang            <svg xmlns="http://www.w3.org/2000/svg" width="20" he
 
 <script setup>
 import { useActiveProgram } from "~/composables/useActiveProgram";
+import { useScrollReveal } from "~/composables/useScrollReveal";
 
 const { setActiveProgram } = useActiveProgram();
+useScrollReveal();
 </script>
 
 <style scoped>
@@ -266,5 +367,45 @@ const { setActiveProgram } = useActiveProgram();
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 10s linear infinite;
+}
+
+.animate-gradient-x {
+  animation: gradient-x 5s ease infinite;
 }
 </style>

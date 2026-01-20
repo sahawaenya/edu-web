@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-const activeProgramId = ref("pai");
+const activeProgramId = ref("tjkt");
 
 export const useActiveProgram = () => {
   const setActiveProgram = (id) => {
